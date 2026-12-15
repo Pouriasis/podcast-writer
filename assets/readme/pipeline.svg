@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="How it works: onboarding, then researcher, architect, your approval, scriptwriter and editor, then release writer, trailer writer and social writer in parallel, ending in a visual page and Word and PDF files.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c98a4b"/></marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2a1810" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1200" height="440" rx="24" fill="#fffaf3"/>
+  <text x="48" y="58" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#2a1810">How an episode gets made</text>
+  <text x="48" y="88" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" fill="#6b5546">Each box is a specialist agent. You approve the outline before a word of script is written.</text>
+
+  <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" text-anchor="middle">
+    <!-- row: stage 0 -->
+    <g filter="url(#sh)">
+      <rect x="48" y="140" width="150" height="104" rx="14" fill="#2a1810"/>
+      <text x="123" y="176" font-size="13" font-weight="700" fill="#2bb3b5" letter-spacing="1.5">STEP 0 · ONCE</text>
+      <text x="123" y="204" font-size="19" font-weight="800" fill="#fff6ec">Onboarding</text>
+      <text x="123" y="228" font-size="14" fill="#d8c5b3">learns your show</text>
+    </g>
+    <!-- researcher -->
+    <g filter="url(#sh)">
+      <rect x="236" y="140" width="150" height="104" rx="14" fill="#fff" stroke="#ead9c6" stroke-width="2"/>
+      <text x="311" y="176" font-size="13" font-weight="700" fill="#0b7d80" letter-spacing="1.5">1</text>
+      <text x="311" y="204" font-size="19" font-weight="800" fill="#2a1810">Researcher</text>
+      <text x="311" y="228" font-size="14" fill="#6b5546">sourced facts</text>
+    </g>
+    <!-- architect -->
+    <g filter="url(#sh)">
+      <rect x="424" y="140" width="150" height="104" rx="14" fill="#fff" stroke="#ead9c6" stroke-width="2"/>
+      <text x="499" y="176" font-size="13" font-weight="700" fill="#0b7d80" letter-spacing="1.5">2</text>
+      <text x="499" y="204" font-size="19" font-weight="800" fill="#2a1810">Architect</text>
+      <text x="499" y="228" font-size="14" fill="#6b5546">angle, hook, timing</text>
+    </g>
+    <!-- approval -->
+    <g filter="url(#sh)">
+      <rect x="612" y="140" width="150" height="104" rx="14" fill="#c98a4b"/>
+      <text x="687" y="182" font-size="30">✋</text>
+      <text x="687" y="210" font-size="19" font-weight="800" fill="#2a1810">You approve</text>
+      <text x="687" y="232" font-size="14" fill="#3b2519">the outline</text>
+    </g>
+    <!-- scriptwriter -->
+    <g filter="url(#sh)">
+      <rect x="800" y="140" width="150" height="104" rx="14" fill="#fff" stroke="#ead9c6" stroke-width="2"/>
+      <text x="875" y="176" font-size="13" font-weight="700" fill="#0b7d80" letter-spacing="1.5">3</text>
+      <text x="875" y="204" font-size="19" font-weight="800" fill="#2a1810">Scriptwriter</text>
+      <text x="875" y="228" font-size="14" fill="#6b5546">written for the ear</text>
+    </g>
+    <!-- editor -->
+    <g filter="url(#sh)">
+      <rect x="988" y="140" width="164" height="104" rx="14" fill="#fff" stroke="#ead9c6" stroke-width="2"/>
+      <text x="1070" y="176" font-size="13" font-weight="700" fill="#0b7d80" letter-spacing="1.5">4</text>
+      <text x="1070" y="204" font-size="19" font-weight="800" fill="#2a1810">Editor</text>
+      <text x="1070" y="228" font-size="14" fill="#6b5546">fact-check, flow</text>
+    </g>
+
+    <!-- packaging row -->
+    <text x="134" y="350" font-size="13" font-weight="700" fill="#0b7d80" letter-spacing="1.5">STEP 5</text>
+    <text x="134" y="372" font-size="15" font-weight="700" fill="#6b5546">in parallel</text>
+    <g filter="url(#sh)">
+      <rect x="236" y="318" width="210" height="72" rx="14" fill="#0b7d80"/>
+      <text x="341" y="350" font-size="18" font-weight="800" fill="#fff">Release writer</text>
+      <text x="341" y="372" font-size="14" fill="#d9f2f2">titles, notes, chapters</text>
+    </g>
+    <g filter="url(#sh)">
+      <rect x="495" y="318" width="210" height="72" rx="14" fill="#0b7d80"/>
+      <text x="600" y="350" font-size="18" font-weight="800" fill="#fff">Trailer writer</text>
+      <text x="600" y="372" font-size="14" fill="#d9f2f2">trailer, teaser, hooks</text>
+    </g>
+    <g filter="url(#sh)">
+      <rect x="754" y="318" width="210" height="72" rx="14" fill="#0b7d80"/>
+      <text x="859" y="350" font-size="18" font-weight="800" fill="#fff">Social writer</text>
+      <text x="859" y="372" font-size="14" fill="#d9f2f2">posts, clips, schedule</text>
+    </g>
+    <!-- result -->
+    <g filter="url(#sh)">
+      <rect x="1000" y="306" width="152" height="96" rx="14" fill="#2a1810"/>
+      <text x="1076" y="340" font-size="13" font-weight="700" fill="#2bb3b5" letter-spacing="1.5">YOU GET</text>
+      <text x="1076" y="364" font-size="16" font-weight="800" fill="#fff6ec">Visual page</text>
+      <text x="1076" y="386" font-size="16" font-weight="800" fill="#fff6ec">Word · PDF</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#c98a4b" stroke-width="3" fill="none" marker-end="url(#ar)">
+    <line x1="200" y1="192" x2="232" y2="192"/>
+    <line x1="388" y1="192" x2="420" y2="192"/>
+    <line x1="576" y1="192" x2="608" y2="192"/>
+    <line x1="764" y1="192" x2="796" y2="192"/>
+    <line x1="952" y1="192" x2="984" y2="192"/>
+    <path d="M1070 246 V280 H341 V314"/>
+    <path d="M600 280 V314"/>
+    <path d="M859 280 V314"/>
+    <line x1="966" y1="354" x2="996" y2="354"/>
+  </g>
+</svg>

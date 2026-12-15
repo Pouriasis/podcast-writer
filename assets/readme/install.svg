@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Install in three messages: first add the marketplace, then install the plugin, then start a new session and ask for an episode. Send each command as its own message.">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="#1a0f0a"/>
+  <text x="48" y="58" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="800" fill="#fff6ec">Install in three messages</text>
+  <text x="48" y="88" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="17" fill="#bfae9f">Send each command on its own. Claude Code accepts one /plugin command per message.</text>
+
+  <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+    <!-- card 1 -->
+    <g filter="url(#sh)">
+      <rect x="48" y="122" width="350" height="190" rx="16" fill="#2a1810" stroke="#3b2519" stroke-width="2"/>
+      <circle cx="84" cy="160" r="20" fill="#0b7d80"/><text x="84" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text>
+      <text x="116" y="167" font-size="19" font-weight="800" fill="#fff6ec">Add the marketplace</text>
+      <rect x="68" y="196" width="310" height="58" rx="10" fill="#120a06"/>
+      <text x="84" y="220" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="15" fill="#2bb3b5">/plugin marketplace add</text>
+      <text x="84" y="242" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="15" fill="#e3b07a">Pouriasis/podcast-writer</text>
+      <text x="68" y="290" font-size="15" fill="#bfae9f">Wait until it says it was added.</text>
+    </g>
+    <!-- card 2 -->
+    <g filter="url(#sh)">
+      <rect x="425" y="122" width="350" height="190" rx="16" fill="#2a1810" stroke="#3b2519" stroke-width="2"/>
+      <circle cx="461" cy="160" r="20" fill="#0b7d80"/><text x="461" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text>
+      <text x="493" y="167" font-size="19" font-weight="800" fill="#fff6ec">Install the plugin</text>
+      <rect x="445" y="196" width="310" height="58" rx="10" fill="#120a06"/>
+      <text x="461" y="220" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="15" fill="#2bb3b5">/plugin install</text>
+      <text x="461" y="242" font-family="Consolas,'Cascadia Code',Menlo,monospace" font-size="15" fill="#e3b07a">podcast-writer@podcast-writer</text>
+      <text x="445" y="290" font-size="15" fill="#bfae9f">Then start a new session.</text>
+    </g>
+    <!-- card 3 -->
+    <g filter="url(#sh)">
+      <rect x="802" y="122" width="350" height="190" rx="16" fill="#c98a4b"/>
+      <circle cx="838" cy="160" r="20" fill="#2a1810"/><text x="838" y="167" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text>
+      <text x="870" y="167" font-size="19" font-weight="800" fill="#2a1810">Ask for an episode</text>
+      <rect x="822" y="196" width="310" height="58" rx="10" fill="#fff6ec"/>
+      <text x="838" y="220" font-size="15" fill="#2a1810">"Write a 20-minute solo episode</text>
+      <text x="838" y="242" font-size="15" fill="#2a1810">about the history of coffee."</text>
+      <text x="822" y="290" font-size="15" fill="#3b2519">First time: it gets to know your show.</text>
+    </g>
+  </g>
+</svg>
