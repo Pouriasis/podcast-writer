@@ -8,30 +8,59 @@ Every agent reads this file. It defines how each format is structured and how it
 - **Write for the ear, not the eye.** One idea per sentence. Avoid nested clauses, parentheses, long lists and numbers the listener has to hold in memory. Round numbers when precision does not matter ("almost a third", not "32.7%").
 - **Signpost.** Tell listeners where they are: "First…", "Here's where it gets strange…", "Before the break…", "So, to sum up…".
 - **Repeat the core idea** at the start, middle and end in different words.
-- **Pacing:** roughly 130–150 spoken words per minute in English, 110–130 in Persian. Use this to size every segment.
+- **Pacing:** size every segment with the pacing rule under "Shared conventions" below (one number per language).
 - **Name things concretely.** Stories and specific examples beat abstractions.
 - **End with a clear takeaway and one call to action** (subscribe, reply, visit, next episode). Never more than two CTAs.
 
-## Script notation (shared by all formats)
+## Shared conventions (every agent follows these)
+
+### Files and replies
+- Read only the files your instructions and the context block name. Ignore anything else in the episode folder (test notes, `episode.html`, `exports/`).
+- **Headings** of the output templates stay exactly as written in English (`## Key facts`, `## Writer's notes`, `**Verdict:**`), so tools and other agents can find them. Everything under them is in the show's language.
+- **Verdict tokens** stay in English: `READY`, `NEEDS REVISION`.
+- Reply to the orchestrator **in the user's language**, with what your instructions ask for plus open `[TODO]`s and any judgment call the user should know about.
+- **Register:** the Show Bible beats every default in these references. Where the bible is silent, `language-guide.md` applies.
+
+### Pacing and runtime
+- **One number per language:** Persian **120** spoken words per minute, English **140**. A show's own rate in `show-profile/voice.md` overrides it.
+- **Spoken words only** count: not cues, speaker labels, tags, timing marks or delivery notes. Music, stings and pauses are added on top. Default: about **1 minute** for a 20-minute episode with a theme in and out.
+- **Runtime = spoken words ÷ wpm + music.** The ±10% target applies to the **total** runtime, and the hook and outro count.
+- **Count with the tool** whenever you can run it, so every agent gets the same numbers. It lives in `scripts/textstats.py`, next to this `references/` folder: `python <skill folder>/scripts/textstats.py runtime <episode folder>/03-script.md` (on Windows `py` if `python` opens the Store). `textstats.py chars <file>` counts social posts. Without a shell, estimate and write "estimated".
+
+### Script notation
 
 ```
-[COLD OPEN]            section header
-HOST:                  speaker label (use real names from the Show Bible)
+[COLD OPEN]            section header (English, fixed names: COLD OPEN, INTRO, SEGMENT n: <title>, AD BREAK, RECAP, OUTRO)
+پوریا: / HOST:          speaker label, in the script's language, real names from the Show Bible
 (beat) (laughs)        delivery cues, used sparingly
-[SFX: door creak]      sound effect
-[MUSIC: theme up, under]  music cue
+[SFX: door creak]      sound effect      } cue keywords stay in English so tools can parse them;
+[MUSIC: theme up]      music cue         } the description after the colon is in the show's language
 [AD BREAK: mid-roll]   sponsor slot
-[CLIP: 00:12–00:40 of source]  external audio
+[CLIP: …]              audio from elsewhere (see Trailers below for episode clips)
 [VERIFY: claim]        fact the editor must confirm
 [TODO: …]              missing info the user must supply
-~2:30                  estimated running time at the end of each segment
+~6:13 (7:35)           end of each segment: segment length, then running total in parentheses
 ```
+
+**Digits:** timing marks and timecodes use Latin digits (`~6:13 (7:35)`, `0:00–0:04`) so tools can read them. All other written text follows the bible (Persian digits for a Persian show). Spoken lines write numbers the way the host says them.
+
+### Facts, sources and quotes
+- **Reference IDs** from the research dossier: `F#` key facts, `S#` story material, `Q#` quotable lines, `D#` debates. Scripts tag claims with an invisible comment: `<!-- F3 -->`, `<!-- S2 -->`. Never invent an ID.
+- **Confidence:** *high* = a fetched page of a reliable source, or two independent sources. *medium* = one secondary source, or text seen only in a search snippet or abstract (say so). *low* = weak or conflicting sources.
+- **`[VERIFY]` inline** only for low-confidence facts and facts known only from snippets. Medium facts from a fetched page don't need it; list them in the notes for the editor.
+- **Translated quotes:** a quote that was translated, especially through a chain (Persian → English → Persian), is a paraphrase. On air, say who said it and where, and that it's the gist ("something like…"). Tag it `<!-- Q4 translated, gist -->`. Never use it as a word-for-word quote card on social media.
+- **The research dossier beats the outline.** If an outline line claims more than the dossier supports, write what the dossier supports and note the change.
+- **Never work around a site's protection** (CAPTCHA, bot wall, login). Use WebSearch and WebFetch only; if a page is blocked, try another copy or edition of the same source, otherwise lower the confidence and say why.
+
+### Who may change what
+- After the user approves the outline (Gate B), **no agent restructures it**. The editor may fix sentences, facts, and timing inside segments; structural ideas go under "Suggestions".
+- Each agent edits only its own output file, except the editor, who revises `03-script.md` in place.
 
 ## Formats
 
 ### `solo`
 One host speaking directly to the listener.
-- **Structure:** cold open → intro/theme → 3–5 segments (each: point, example/story, so-what) → recap → CTA → outro.
+- **Structure:** cold open hook → theme music → the bible's fixed intro line → main segments (count: see the length guide; each: point, example/story, so-what) → recurring segments → recap → CTA → outro.
 - **Script style:** fully scripted, word-for-word, but conversational. Add natural asides and rhetorical questions. Mark places where the host may improvise with `(ad-lib)`.
 - **Risk:** monotony. Vary rhythm with stories, questions to the listener and short recaps.
 
@@ -62,7 +91,22 @@ Host moderating three or more guests or co-hosts.
 - **Structure:** hook → panel introductions (short) → 3–4 discussion rounds, each with a framing question → lightning round → closing thoughts from each panelist → outro.
 - **Script style:** moderator script plus **question rounds** with who-answers-first rotation and time boxes. Plan how to bring in quiet panelists and how to cut off tangents.
 
+## Opening order (all formats)
+
+1. **Cold open hook** (under 45 s): the recommended hook option. The other option goes in the outline's notes as a spare; it is not used elsewhere unless the user picks it.
+2. **Theme music.**
+3. **The bible's fixed intro line**, word for word, then one or two lines of roadmap.
+
+## Trailers and teasers
+
+- Trailers reuse **exact lines from the episode** where possible. Mark each: `[CLIP: episode, <segment>]` for a line cut from the episode audio; `(new VO)` for a line written fresh. A script sentence may be trimmed, but the words that remain must be exactly the host's.
+- **The reveal** is the moment the outline marks as the reveal or answer. It never appears in a trailer, teaser or social post. Secondary twists may be teased; flag each one you use.
+- **A show trailer** is due only for the show's first published episode (the bible says the show is new and no episodes exist), or when the brief asks for one.
+- **Unknown release day or platforms:** write `[TODO: release day]` and "wherever you listen". Name only platforms the bible confirms.
+
 ## Length guide
+
+"Segments" here means main segments. The cold open, intro, recurring segments, recap and outro don't count.
 
 | Target | Segments | Notes |
 |---|---|---|

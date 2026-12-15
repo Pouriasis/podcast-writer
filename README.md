@@ -1,6 +1,6 @@
 # 🎙️ Podcast Writer
 
-**A multi-agent podcast content studio for Claude Code.** Give it a topic; a team of seven specialist agents researches it, structures the episode, writes the script, fact-checks it, and packages it with release notes, a trailer and a week of social content.
+**A multi-agent podcast content studio for Claude Code.** Give it a topic; a team of specialist agents researches it, structures the episode, writes the script, fact-checks it, and packages it with release notes, a trailer and a week of social content. You get it all on one visual page, plus Word and PDF files of the script.
 
 Works in **English and Persian (فارسی)**, and with any show format: **solo, co-hosted, interview, narrative, panel**.
 
@@ -19,6 +19,7 @@ Works in **English and Persian (فارسی)**, and with any show format: **solo,
 
 | Agent | Output |
 |---|---|
+| `show-analyst` | learns an existing show from its past episodes: draft Show Bible, voice and research profiles |
 | `researcher` | `01-research.md`: sourced facts, stories, quotes, angles, gaps |
 | `architect` | `02-outline.md`: angle, hook options, run of show with timings |
 | `scriptwriter` | `03-script.md`: full script, talking points, or interview run-of-show |
@@ -27,7 +28,32 @@ Works in **English and Persian (فارسی)**, and with any show format: **solo,
 | `trailer-writer` | `06-trailer.md`: 30–60 s trailer, 10–15 s teaser, alternative hooks |
 | `social-writer` | `07-social.md`: audiogram quotes, Reels/Shorts scripts, posts per platform, carousel, thread, release-week schedule |
 
-A **Show Bible** (`show-bible.md` in your project) holds your show's name, hosts, audience, tone and platforms, so every episode sounds like *your* show. The skill helps you create it on first use.
+### First run: it gets to know your show
+
+The first time you use it, it asks one question: **do you already make this podcast, or is it new?**
+
+- **Existing podcast:** share past transcripts or scripts, research notes, show notes or your RSS feed, and posts that worked. The `show-analyst` agent learns your voice, structure and research habits, then asks only about what it couldn't figure out.
+- **New podcast:** a guided conversation about the idea, the show, and how you research and publish. One question at a time, with a progress marker and clickable options, never a wall of questions.
+- **Quick start:** four questions and straight to an episode; set up the show later.
+
+The result is a **Show Bible** (`show-bible.md`) and a `show-profile/` folder in your project, read by every agent, so every episode sounds like *your* show.
+
+Onboarding is required: until it is complete, no writing agent will run, even if you call one directly.
+
+## What you get
+
+- **A visual episode page** that grows with each stage: research timeline and charts, the outline as a run-of-show bar, the script reader, the fact-check report, and every release and social text with Copy buttons and character counts against each platform's limit. Published as a Claude artifact when available, otherwise a local HTML file.
+- **Word and PDF** of the approved script: right-to-left Persian, Vazirmatn and Inter fonts (bundled, embedded in the PDF), a cover page, styled cues, and unverified claims highlighted so they never get read on air by accident.
+- **Markdown working files** in `episodes/<date>-<slug>/`, one per stage.
+
+## Requirements
+
+- Claude Code.
+- For Word/PDF export and exact word counts: Python 3 and Chrome, Edge or Chromium. Without them everything else still works; counts are estimated.
+
+## Status
+
+Version 0.2.0 has been tested end to end on a real Persian solo episode. Interview and English episodes, and the first-run onboarding, haven't been tested yet. Reports are very welcome.
 
 ## Install
 
@@ -68,4 +94,4 @@ Issues and pull requests are welcome, especially new formats, platforms, languag
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Bundled fonts: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) and [Inter](https://github.com/rsms/inter), both under the SIL Open Font License 1.1 (licenses in `skills/podcast-writer/assets/fonts/`).

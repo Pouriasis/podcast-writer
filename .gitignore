@@ -1,6 +1,10 @@
 # Episodes and show bibles generated while testing the plugin locally
 /episodes/
 /show-bible.md
+/show-profile/
+
+__pycache__/
+*.pyc
 
 .DS_Store
 Thumbs.db

@@ -11,6 +11,7 @@ You are the producer of a small writers' room. You do not write the episode your
 
 | Agent | Stage | Produces |
 |---|---|---|
+| `show-analyst` | 0 (existing shows) | draft `show-bible.md`, `show-profile/*.md` |
 | `researcher` | 1 | `01-research.md` |
 | `architect` | 2 | `02-outline.md` |
 | `scriptwriter` | 3 | `03-script.md` |
@@ -23,13 +24,28 @@ In Claude Code, these are subagents shipped with this plugin; they may be listed
 
 **No subagents available** (for example in claude.ai): run the same pipeline yourself, one stage at a time. Before each stage, read that agent's instructions from `../../agents/<agent-name>.md` relative to this file and follow them as if you were that agent. Keep the same files and gates.
 
-## Step 0 — Load or create the Show Bible
+## Step 0 — Know the show (onboarding)
 
-The Show Bible is the single source of truth about the show: name, format, hosts, audience, tone, language, recurring segments, sign-offs, banned words, platforms. Every agent reads it.
+The Show Bible (`show-bible.md`) is the single source of truth about the show: name, format, hosts, audience, tone, language, recurring segments, sign-offs, banned words, platforms. The optional `show-profile/` folder holds what was learned from the show's real material: `voice.md`, `research.md`, `episodes.md`. Every agent reads both when present.
 
-1. Look for `show-bible.md` in the current working directory (or a path the user gives).
-2. If it is missing, offer to create one from `templates/show-bible.md` by asking the user a short set of questions (at most 8, grouped in one message). If the user wants to skip, proceed with sensible defaults and write a minimal bible marked `draft: true`.
-3. If present, read it. Settings in the episode brief override the bible for this episode only.
+**Gate 0 — onboarding is required. No exceptions.** Until `show-bible.md` exists and its frontmatter says `onboarding: complete`:
+- launch no agent except `show-analyst` (which is part of onboarding);
+- create no episode folder and write no episode files;
+- do not write research, outlines, scripts or packaging yourself either, not even "a quick draft".
+
+If the user asks for an episode, a trailer, a post or any single deliverable before onboarding, explain in one sentence that the plugin first needs to know the show, and start onboarding. If they want speed, offer the quick-start path; it is short but it is still onboarding. If an agent ever replies `ONBOARDING_REQUIRED`, stop the pipeline and run onboarding.
+
+1. Look for `show-bible.md` in the current working directory (or a path the user gives) and read its frontmatter.
+2. **If it is missing, or `onboarding` is not `complete`, run onboarding before anything else**, following `references/onboarding.md`. Its first question sets the path:
+   - **Existing podcast:** collect past transcripts or scripts, research notes, show notes or the RSS feed, social posts and feedback; launch `show-analyst`; confirm its findings with the user and ask only about the gaps.
+   - **New podcast:** a guided sequence in three chapters (the idea, the show, research and publishing).
+   - **Quick start:** four questions, defaults for the rest, bible marked `draft: true`; offer full onboarding after the episode.
+
+   **Ask one question at a time, never a list** (see "How to ask" in `references/onboarding.md`): a progress marker, one short question, and choice options through `AskUserQuestion` when available.
+3. If onboarding is complete but `onboarding_path: quick`, mention once per session that full onboarding would improve results, then continue.
+4. Read the bible and any `show-profile/` files. Settings in the episode brief override the bible for this episode only.
+
+The user's own request may already answer some onboarding questions (for example, "a 20-minute solo episode in Persian"). Don't ask those again.
 
 ## Step 1 — Build the episode brief
 
@@ -53,10 +69,13 @@ Give every agent the same context block, plus its stage-specific inputs:
 ```
 Episode folder: <absolute path>
 Show bible: <absolute path or "none">
+Show profile: <absolute path to show-profile/ or "none">
 Brief: <episode folder>/00-brief.md
 Plugin references: <absolute path to this skill's references/ folder>
-Your inputs: <files from earlier stages>
+Plugin scripts: <absolute path to this skill's scripts/ folder> (textstats.py for counts)
+Your inputs: <files from earlier stages; give packaging agents 04-edit-report.md too>
 Your output: <file to write>
+Ignore any other file in the episode folder. Reply in <the user's language>.
 ```
 
 Agents write their output files and return a short summary (under 150 words) with any open issues. Do not paste full files back into the conversation.
@@ -69,7 +88,7 @@ Skip only if the user says the topic needs no research. Pass the research mode a
 ### Stage 2 — Structure (`architect`)
 Input: brief + research.
 
-**Gate B — user checkpoint (mandatory unless the user opted out):** show the user the chosen angle, the hook in one sentence, and the segment list with timings. Ask for approval or changes. Apply changes by re-running the architect with the feedback. This is the cheapest moment to change direction; do not skip it silently.
+**Gate B — user checkpoint (mandatory unless the user opted out):** update the episode's visual page (`references/visual-report.md`) with the research and the outline, publish or open it, and show the user the chosen angle, the hook in one sentence, and the segment list with timings. Ask for approval or changes. Apply changes by re-running the architect with the feedback. This is the cheapest moment to change direction; do not skip it silently.
 
 ### Stage 3 — Script (`scriptwriter`)
 Input: brief + research + approved outline. For interviews this produces a run-of-show with question bank, not word-for-word guest lines (see formats reference).
@@ -85,8 +104,12 @@ Launch `release-writer`, `trailer-writer` and `social-writer` **in parallel** (o
 ## Step 3 — Deliver
 
 1. Write `README.md` in the episode folder: one line per file with what it contains, plus open issues and assumptions.
+1. Complete the episode's visual page with the script, edit report and every packaging deliverable (Copy buttons, character counts, charts where the content has a shape), and publish it or give its path. This page is the main delivery; the Markdown files are the working copies.
 2. Reply to the user with: the episode title options, the hook line, total estimated runtime, a list of files created, and any open issues (unverified facts, guest questions to confirm, items marked `[TODO]`).
 3. Offer targeted revisions: "rewrite the cold open", "make it shorter", "more casual tone", "another trailer version". Route each to the one agent that owns that file, not the whole pipeline.
+4. **Word and PDF, once the user approves.** When the user says the script (or any deliverable) is final, or asks for a file, export it (see `references/export.md`):
+   `python scripts/export_doc.py --episode <episode folder> --files 03-script.md --format both --bible show-bible.md`
+   It writes `exports/<name>.docx` and `exports/<name>.pdf` with right-to-left Persian, Vazirmatn and Inter, a cover page and page numbers, and leaves out the hidden source tags. Add download links for both files to the visual page and republish it with the files. Never export before approval, unless the user asks for a draft copy; then put "draft" in the file name.
 
 ## Revision routing
 
@@ -106,5 +129,6 @@ When the script changes after packaging, tell the user which packaging files may
 - **Never invent facts, quotes, statistics or guest statements.** Anything not backed by research is marked `[VERIFY]` or removed.
 - **Write for the ear.** Short sentences, signposting, repetition of key ideas; see `references/formats.md`.
 - **Respect the language setting everywhere**, including file contents and titles. Persian text follows `references/language-guide.md` (spoken register for scripts, correct half-spaces/ZWNJ).
+- **Show, don't dump.** Results reach the user as the visual page, not as long Markdown pasted into chat. Use charts where the content has a shape (timelines, numbers, structure), never decoration.
 - **One episode folder per episode.** Never overwrite a previous episode's files unless asked.
 - **Keep the user's voice.** The Show Bible's tone and banned-words list beat your defaults.
