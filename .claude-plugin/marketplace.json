@@ -1,0 +1,19 @@
+{
+  "name": "podcast-writer",
+  "owner": {
+    "name": "Pouriasis"
+  },
+  "metadata": {
+    "description": "Podcast content tools for Claude Code",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "podcast-writer",
+      "source": "./",
+      "description": "Multi-agent podcast content studio: research, structure, script, edit, release notes, trailer and social content in English and Persian.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Episodes and show bibles generated while testing the plugin locally
+episodes/
+show-bible.md
+
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
