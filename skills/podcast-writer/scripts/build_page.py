@@ -779,7 +779,7 @@ def research_parts(ctx, md, info):
             m = re.match(r"\*\*(.+?)\*\*:?\s*(.*)", head)
             title, rest = (m.group(1).rstrip(":"), m.group(2)) if m else ("", head)
             rec = re.search(r"recommend|پیشنهاد", " ".join(it), re.I)
-            sub = "".join(f"<li>{inline(re.sub(r'^[-*•]\s+', '', x))}</li>" for x in it[1:])
+            sub = "".join("<li>" + inline(re.sub(r"^[-*•]\s+", "", x)) + "</li>" for x in it[1:])
             cards.append(f'<div class="card{" rec" if rec else ""}">' + (f'<div class="rec-tag">{esc(L["rec_angle"])}</div>' if rec else "")
                          + (f"<h3>{inline(title)}</h3>" if title else "") + f"<p>{inline(rest)}</p>"
                          + (f'<ul class="note">{sub}</ul>' if sub else "") + "</div>")
@@ -1121,7 +1121,7 @@ def release_part(ctx, md, info):
                 isrec = recn is not None and n == recn
                 if isrec:
                     info.setdefault("rec_title", plain(tt_))
-                cards.append(f'<div class="postc"{" style=\"border:2px solid var(--acc)\"" if isrec else ""}><div class="ph"><span>'
+                cards.append('<div class="postc"' + (' style="border:2px solid var(--acc)"' if isrec else "") + '><div class="ph"><span>'
                              + (f'<span class="rec-tag">{esc(L["recommended"])} · </span>' if isrec else "")
                              + f'<b>{inline(tt_)}</b> <span class="note">{" · ".join(inline(e) for e in extra)}</span></span>{copy_block(ctx, plain(tt_))}</div></div>')
             if titles:

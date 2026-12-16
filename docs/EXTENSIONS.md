@@ -5,7 +5,7 @@ The core plugin writes words. Four optional extensions help with what comes afte
 | Extension | Skill | What it does | Needs |
 |---|---|---|---|
 | Video (`extensions/kinetograph/`) | `/podcast-writer:podcast-video` | Always: `08-video-plan.json` + `08-video-plan.md` (video-producer agent). Optional: render with Kinetograph | Plan: nothing. Render: Node.js 22+ and Kinetograph (user installs) |
-| Audio (`extensions/audio/`) | `/podcast-writer:podcast-audio` | Transcribe a recording to `.srt`/`.txt`; trim silence and normalize loudness | Python 3.9+; faster-whisper or openai-whisper; ffmpeg |
+| Audio (`extensions/audio/`) | `/podcast-writer:podcast-audio` | Transcribe a recording to `.srt`/`.txt`; trim silence and normalize loudness | Python 3.10+; faster-whisper or openai-whisper; ffmpeg |
 | Voice (`extensions/tts/`) | `/podcast-writer:podcast-voice` | AI voice for the trailer's `(new VO)` lines + cue sheet | `OPENAI_API_KEY` or `ELEVENLABS_API_KEY` (paid) |
 | Docs sync (`extensions/docs-sync/`) | `/podcast-writer:podcast-sync` | Copy deliverables to Notion / Google Docs via the user's connectors, or `.docx` for manual upload | A connected Notion or Google connector, or nothing (`.docx`) |
 

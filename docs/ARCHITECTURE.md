@@ -120,7 +120,7 @@ Hooks only exist with the plugin install. A manual install prints a snippet you 
 
 ## Scripts
 
-All in `skills/podcast-writer/scripts/`, Python 3.9+, standard library only, cross-platform. Each has `--help`, exits `0` when everything is fine, `1` when it found problems, `2` on a usage error, and offers `--json` where useful.
+All in `skills/podcast-writer/scripts/`, Python 3.10+, standard library only, cross-platform. Each has `--help`, exits `0` when everything is fine, `1` when it found problems, `2` on a usage error, and offers `--json` where useful.
 
 | Script | Does |
 |---|---|

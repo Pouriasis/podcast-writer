@@ -48,7 +48,7 @@ install.ps1, install.sh   manual installers
 - Never invent facts, quotes or guest answers. Unverified claims get `[VERIFY]`.
 
 **Scripts** (`skills/podcast-writer/scripts/`, `tools/`, extension scripts)
-- Python 3.9+, standard library only, cross-platform. Document `py` on Windows.
+- Python 3.10+, standard library only, cross-platform. Document `py` on Windows.
 - `--help`; exit `0` ok, `1` problems found, `2` usage error; `--json` where useful.
 - UTF-8 everywhere (Persian). Use `pathlib`; no shell-only tricks.
 

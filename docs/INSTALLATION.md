@@ -150,7 +150,7 @@ Limitations: no hooks, no subagents, no parallel packaging stage. Gate 0 and the
 
 Nothing below is required. Without it, the plugin still writes everything; counts are estimated and Word/PDF export is off.
 
-- **Python 3.9 or newer** for exact word, runtime and character counts, Persian checks, the episode page, Word export and the hooks. Standard library only; there is nothing to `pip install`.
+- **Python 3.10 or newer** for exact word, runtime and character counts, Persian checks, the episode page, Word export and the hooks. Standard library only; there is nothing to `pip install`.
   - Windows: install from [python.org](https://www.python.org/downloads/) and tick "Add python.exe to PATH". If typing `python` opens the Microsoft Store, that's a shortcut, not Python. The `py` launcher from python.org works too.
   - macOS: `brew install python` or python.org. Linux: your package manager's `python3`.
 - **Chrome, Edge or Chromium** for PDF export. Any recent version. The fonts are bundled, so export does not use the network.

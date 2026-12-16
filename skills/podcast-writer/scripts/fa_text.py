@@ -251,7 +251,8 @@ def main(argv=None):
         else:
             fixed, findings = fix_text(text)
             if a.write and findings:
-                path.write_text(fixed, encoding="utf-8", newline="")
+                with open(path, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(fixed)
         total += len(findings)
         report[p] = findings
         if not a.json:
