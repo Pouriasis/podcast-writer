@@ -5,7 +5,8 @@
 
 Checks:
   * .claude-plugin/plugin.json and marketplace.json parse, and their versions match;
-  * every skills/*/SKILL.md has frontmatter `name` == folder name, starting with "podcast-",
+  * every skills/*/SKILL.md has frontmatter `name` == folder name, starting with "podcast-"
+    (or exactly "podcast", the command menu),
     and a non-empty `description`;
   * every agents/*.md has name (== file name), description, tools, model and maxTurns
     (model: sonnet | opus | haiku | inherit | a full claude-* id; maxTurns: a positive integer);
@@ -110,8 +111,8 @@ def check_skills(root, problems):
         name = fm.get("name", "")
         if name != d.name:
             problems.append(f"{rel}: name {name!r} does not match folder {d.name!r}")
-        if not name.startswith("podcast-"):
-            problems.append(f"{rel}: name {name!r} must start with 'podcast-'")
+        if name != "podcast" and not name.startswith("podcast-"):
+            problems.append(f"{rel}: name {name!r} must start with 'podcast-' (only the /podcast menu is bare 'podcast')")
         if not fm.get("description"):
             problems.append(f"{rel}: description missing")
         check_links(root, f, problems)

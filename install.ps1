@@ -92,7 +92,18 @@ function Test-OurAgent([string]$Path) {
     return $false
 }
 
-$SkillNames = @(Get-ChildItem -LiteralPath (Join-Path $Src 'skills') -Directory -Filter 'podcast-*' |
+# The bare "podcast" folder (the /podcast menu) is a common name, so it is only
+# overwritten or removed when its SKILL.md says it belongs to podcast-writer.
+function Test-OurSkill([string]$Path) {
+    if ((Split-Path -Leaf $Path) -ne 'podcast') { return $true }
+    if (-not (Test-Path -LiteralPath $Path)) { return $true }
+    $head = Get-Content -LiteralPath (Join-Path $Path 'SKILL.md') -TotalCount 6 -Encoding UTF8 -ErrorAction SilentlyContinue
+    foreach ($line in $head) { if ($line -match '^description:.*podcast-writer') { return $true } }
+    return $false
+}
+
+$SkillNames = @(Get-ChildItem -LiteralPath (Join-Path $Src 'skills') -Directory |
+    Where-Object { $_.Name -eq 'podcast' -or $_.Name -like 'podcast-*' } |
     Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } | ForEach-Object { $_.Name })
 $AgentFiles = @(Get-ChildItem -LiteralPath (Join-Path $Src 'agents') -File -Filter '*.md' | ForEach-Object { $_.Name })
 
@@ -109,6 +120,10 @@ if ($Uninstall) {
     foreach ($name in $SkillNames) {
         $dest = Join-Path $SkillsDir $name
         if (Test-Path -LiteralPath $dest) {
+            if (-not (Test-OurSkill $dest)) {
+                Write-Host "  keep skill    $dest (not a podcast-writer skill)"
+                continue
+            }
             Write-Host "  remove skill  $dest"
             Invoke-Step "Remove-Item -Recurse $dest" { Remove-Item -LiteralPath $dest -Recurse -Force }
             $removed++
@@ -145,6 +160,10 @@ Invoke-Step "New-Item -ItemType Directory $SkillsDir" { New-Item -ItemType Direc
 foreach ($name in $SkillNames) {
     $from = Join-Path (Join-Path $Src 'skills') $name
     $to = Join-Path $SkillsDir $name
+    if (-not $Force -and -not (Test-OurSkill $to)) {
+        Write-Host "  SKIP skill    $name (a different skill with this name already exists; use --force to overwrite)"
+        continue
+    }
     Write-Host "  copy skill    $name"
     Invoke-Step "Copy-Item -Recurse $from\* $to" {
         New-Item -ItemType Directory -Force -Path $to | Out-Null

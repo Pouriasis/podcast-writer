@@ -95,8 +95,16 @@ is_our_agent() {
   head -n 6 "$1" 2>/dev/null | grep -qi '^description:.*podcast'
 }
 
+# The bare "podcast" folder (the /podcast menu) is a common name, so it is only
+# overwritten or removed when its SKILL.md says it belongs to podcast-writer.
+is_our_skill() {
+  [ "$(basename "$1")" != "podcast" ] && return 0
+  [ ! -e "$1" ] && return 0
+  head -n 6 "$1/SKILL.md" 2>/dev/null | grep -qi '^description:.*podcast-writer'
+}
+
 skill_names() {
-  for d in "$SRC"/skills/podcast-*/; do
+  for d in "$SRC"/skills/podcast/ "$SRC"/skills/podcast-*/; do
     [ -f "$d/SKILL.md" ] && basename "$d"
   done
 }
@@ -119,6 +127,10 @@ if [ "$UNINSTALL" -eq 1 ]; then
   removed=0
   for name in $(skill_names); do
     if [ -d "$SKILLS_DIR/$name" ]; then
+      if ! is_our_skill "$SKILLS_DIR/$name"; then
+        echo "  keep skill    $SKILLS_DIR/$name (not a podcast-writer skill)"
+        continue
+      fi
       echo "  remove skill  $SKILLS_DIR/$name"
       run rm -rf "$SKILLS_DIR/$name"
       removed=$((removed + 1))
@@ -154,6 +166,10 @@ echo "Installing skills into $SKILLS_DIR"
 run mkdir -p "$SKILLS_DIR"
 count=0
 for name in $(skill_names); do
+  if [ "$FORCE" -eq 0 ] && ! is_our_skill "$SKILLS_DIR/$name"; then
+    echo "  SKIP skill    $name (a different skill with this name already exists; use --force to overwrite)"
+    continue
+  fi
   echo "  copy skill    $name"
   run mkdir -p "$SKILLS_DIR/$name"
   run cp -R "$SRC/skills/$name/." "$SKILLS_DIR/$name/"
@@ -161,7 +177,7 @@ for name in $(skill_names); do
 done
 # Python caches are never needed in the installed copy.
 if [ "$DRY_RUN" -eq 0 ]; then
-  find "$SKILLS_DIR" -path "$SKILLS_DIR/podcast-*" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
+  find "$SKILLS_DIR" -path "$SKILLS_DIR/podcast*" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
 fi
 
 echo "Installing agents into $AGENTS_DIR"

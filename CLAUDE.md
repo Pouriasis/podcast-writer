@@ -13,6 +13,7 @@ A Claude Code plugin: skills, agents, hooks and standard-library Python scripts 
 agents/                one .md per subagent
 skills/
   podcast-writer/      orchestrator + shared references/, scripts/, templates/, assets/
+  podcast/             the /podcast menu and router
   podcast-*/           one skill per job, each a SKILL.md
 hooks/                 hooks.json + hooks/scripts/
 extensions/            optional add-ons (kinetograph, audio, tts, docs-sync)
@@ -32,9 +33,9 @@ install.ps1, install.sh   manual installers
 ## Conventions
 
 **Skills**
-- Folder name equals the frontmatter `name`, prefixed `podcast-` (the orchestrator is `podcast-writer`).
+- Folder name equals the frontmatter `name`, prefixed `podcast-` (the orchestrator is `podcast-writer`). The one exception is `podcast`, the `/podcast` command menu and router: it writes nothing and launches no agents.
 - Frontmatter: `name`, `description` (what it does, when to use it, and when not to, naming the skill that owns that), `argument-hint` when it takes arguments.
-- Body sections: purpose; Gate 0 (no work until `show-bible.md` has `onboarding: complete`, except `podcast-bible`); inputs; steps (which agent, with the same context block as the orchestrator's Step 2); outputs (file names); "Ends at handoff: never publishes or uploads anything"; `## Common mistakes` with dated lines (`- YYYY-MM-DD: ...`).
+- Body sections: purpose; Gate 0 (no work until `show-bible.md` has `onboarding: complete`, except `podcast-bible` and the `podcast` menu); inputs; steps (which agent, with the same context block as the orchestrator's Step 2); outputs (file names); "Ends at handoff: never publishes or uploads anything"; `## Common mistakes` with dated lines (`- YYYY-MM-DD: ...`).
 - Shared rules live once in `skills/podcast-writer/references/`. Link to them (`../podcast-writer/references/formats.md`); don't copy them.
 - Small asks stay small. A request for one title must not run the pipeline.
 

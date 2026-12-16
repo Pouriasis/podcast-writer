@@ -4,7 +4,7 @@
   Solo, co-host, interview, narrative and panel shows. MIT licensed.
 -->
 
-<img src="assets/readme/hero.svg" width="1200" alt="Podcast Writer: your podcast writers' room inside Claude Code. Topic in; researched script, show notes, trailer, posts and Word/PDF out. English and Persian, twelve agents, 22 commands, every show format." />
+<img src="assets/readme/hero.svg" width="1200" alt="Podcast Writer: your podcast writers' room inside Claude Code. Topic in; researched script, show notes, trailer, posts and Word/PDF out. English and Persian, twelve agents, 23 commands, every show format." />
 
 <h1 align="center">Podcast Writer</h1>
 
@@ -78,6 +78,8 @@ After delivery, ask for targeted changes ("make the cold open punchier", "anothe
 
 ## Start from where you are
 
+**Type `/podcast` to see every command.** It shows a menu with your show's status and what to do next. Add a word to start one directly: `/podcast new <topic>`, `/podcast trailer`, `/podcast export`.
+
 Not every episode starts from a blank page. Use the command that fits where you are:
 
 | If you… | Run |
@@ -92,7 +94,7 @@ Not every episode starts from a blank page. Use the command that fits where you 
 | need more around the episode | `podcast-ad-read`, `podcast-blog`, `podcast-video`, `podcast-export` |
 | finished an episode and edited our draft | `/podcast-writer:podcast-retro`, so the next one sounds more like you |
 
-Small asks stay small: "just give me five titles" runs one agent, not the whole pipeline. All 22 commands, with example prompts in English and Persian: [docs/COMMANDS.md](docs/COMMANDS.md).
+Small asks stay small: "just give me five titles" runs one agent, not the whole pipeline. All 23 commands, with example prompts in English and Persian: [docs/COMMANDS.md](docs/COMMANDS.md).
 
 **Optional extensions** (they need extra tools and always ask first): `podcast-audio` transcribes recordings with Whisper and cleans audio with ffmpeg, `podcast-voice` makes a draft trailer voice-over with a text-to-speech service, `podcast-video` renders the video plan with [Kinetograph](https://github.com/0xS4N4TG/kinetograph), and `podcast-sync` sends deliverables to Notion or Google Docs through your own connectors. See [docs/EXTENSIONS.md](docs/EXTENSIONS.md).
 
@@ -147,7 +149,13 @@ You need [Claude Code](https://claude.com/product/claude-code). **Send each comm
 /plugin install podcast-writer@podcast-writer
 ```
 
-**Step 3. Start a new session** (or restart Claude Code) so the plugin loads, then ask for an episode. See [Your first episode](#your-first-episode).
+**Step 3. Start a new session** (or restart Claude Code) so the plugin loads, then send:
+
+```
+/podcast
+```
+
+You'll see the command menu. On first use it points you to `/podcast setup`, which gets to know your show. See [Your first episode](#your-first-episode).
 
 Without the plugin system, or in Codex and other tools that read Agent Skills, use the manual installer (`install.ps1` on Windows, `install.sh` on macOS and Linux). Details: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 

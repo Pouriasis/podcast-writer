@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-16
+
+- **`/podcast` command menu.** A new `podcast` skill: `/podcast` alone shows every command on one screen, grouped (start, one stage, package, after recording, more), with a status line for your show (not set up, setup unfinished, or the last episode and its next stage). `/podcast <word> ...` hands off to the matching skill (`new`, `setup`, `research`, `trailer`, `export`, ... and Persian words). It writes no files and runs no agents. The menu works before onboarding, so new users find `setup`.
+- The validator allows exactly one bare skill name, `podcast`. The installers copy it too, but never overwrite or remove an existing `podcast` skill folder that isn't ours (unless `--force`).
+- README, README.fa, docs/COMMANDS.md and docs/INSTALLATION.md now start users at `/podcast`.
+- Tested: validator, unit tests, installer dry runs. Not yet tested: the menu and routing inside a live Claude Code session after a plugin install.
+
 ## 0.3.0 — 2026-12-16
 
 Everything planned after 0.2.0, in one release: separate commands, the whole episode lifecycle (before and after recording), more agents, helper scripts, hooks, tests and CI, docs, a manual installer, optional extensions and example episodes.

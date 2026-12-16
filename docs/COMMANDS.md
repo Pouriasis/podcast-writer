@@ -14,10 +14,29 @@ The names below use the short form. Add `podcast-writer:` in front if you instal
 
 **Small asks stay small.** "Just give me five titles" writes five titles. It does not run the whole pipeline.
 
+## The menu: `/podcast`
+
+Type **`/podcast`** on its own to see every command on one screen, with a status line for your show (set up or not, last episode, what's next). Add a word to start one directly:
+
+```
+/podcast
+```
+
+```
+/podcast new the history of tea in Iran
+```
+
+```
+/podcast trailer
+```
+
+Command words: `new`, `setup`, `research`, `outline`, `script`, `review`, `interview`, `release`, `trailer`, `social`, `export`, `repurpose`, `clips`, `retro`, `season`, `blog`, `ad`, `pitch`, `video`, `audio`, `voice`, `sync`. Each one hands off to the matching skill below. Persian works too (`/podcast تحقیق ...`). If you installed the plugin and `/podcast` clashes with another plugin, use `/podcast-writer:podcast`.
+
 ## At a glance
 
 | Skill | What it does | Main output | Agents |
 |---|---|---|---|
+| `podcast` | Menu of every command; routes `/podcast <word>` | (chat reply) | none |
 | `podcast-writer` | Full episode, start to finish | `00`–`07` files, `episode.html` | all |
 | `podcast-bible` | Create or edit the Show Bible | `show-bible.md`, `show-profile/` | show-analyst |
 | `podcast-research` | Research only (stage 1) | `01-research.md` | researcher |

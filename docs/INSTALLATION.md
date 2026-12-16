@@ -26,10 +26,10 @@ You need [Claude Code](https://claude.com/product/claude-code).
 
 **Step 3.** Restart Claude Code, or start a new session, so the plugin loads.
 
-**Step 4.** Check it worked. Type `/podcast` and you should see the `podcast-writer:podcast-*` commands. Then ask for an episode, or run:
+**Step 4.** Check it worked. Send `/podcast`: you should see the command menu. Then ask for an episode, or start with:
 
 ```
-/podcast-writer:podcast-bible
+/podcast setup
 ```
 
 The first run sets up your show (onboarding). Nothing else works until that is done.

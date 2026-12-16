@@ -31,6 +31,7 @@ Invoked as `/podcast-writer:<name>`.
 
 | Skill | What it does |
 |---|---|
+| `podcast` | Menu of every command (`/podcast`); routes `/podcast <word>` to the skill below |
 | `podcast-writer` | Full episode: brief → research → outline → script → edit → packaging → page |
 | `podcast-bible` | Onboarding (existing / new / quick) or edit one field of the Show Bible |
 | `podcast-research` | Stage 1 only: sourced dossier `01-research.md` |
