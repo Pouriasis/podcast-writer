@@ -46,7 +46,7 @@ Default if unspecified: **primary + secondary**, with the primary language being
 
 ## RTL in Markdown files
 - Put Persian and English in separate paragraphs or sections when possible; mixed-direction lines render poorly.
-- Keep speaker labels in the script's language (پوریا: / HOST:). Cue keywords (`[MUSIC: …]`, `[SFX: …]`, section headers) stay in English; see the notation in `formats.md`.
+- Keep speaker labels in the script's language (سارا: / HOST:). Cue keywords (`[MUSIC: …]`, `[SFX: …]`, section headers) stay in English; see the notation in `formats.md`.
 
 ## Where the language setting comes from
 The brief's `Language` field; if it's empty, the Show Bible's; if both are empty, the language the user writes in.

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Pouriasis/podcast-writer/skills/podcast-video/references/video-plan.schema.json",
+  "title": "podcast-writer video plan (08-video-plan.json)",
+  "description": "Tool-agnostic plan of every video asset for one episode. Written by the video-producer agent; rendered by Kinetograph, or made by hand in CapCut, Canva or any editor.",
+  "type": "object",
+  "required": ["schema_version", "episode", "language", "brand", "videos"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "episode": {"type": "string", "description": "Episode folder name, e.g. 2026-12-15-my-topic"},
+    "language": {"enum": ["fa", "en", "bilingual"]},
+    "generated": {"type": "string", "description": "ISO date the plan was written"},
+    "brand": {"$ref": "#/$defs/brand"},
+    "videos": {"type": "array", "items": {"$ref": "#/$defs/video"}},
+    "open_todos": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "timecode": {
+      "type": "string",
+      "description": "Position in the episode audio, Latin digits: mm:ss, mm:ss.s or h:mm:ss(.s); or a [TODO] placeholder",
+      "pattern": "^(\\d{1,2}:)?\\d{1,2}:\\d{2}(\\.\\d{1,3})?$|^\\[TODO"
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "description": "Hex colors or [TODO] placeholders",
+          "properties": {
+            "primary": {"type": "string"},
+            "secondary": {"type": "string"},
+            "background": {"type": "string"},
+            "text": {"type": "string"},
+            "accent": {"type": "string"}
+          },
+          "additionalProperties": {"type": "string"}
+        },
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "fa": {"type": "string", "description": "default Vazirmatn"},
+            "en": {"type": "string", "description": "default Inter"}
+          },
+          "additionalProperties": {"type": "string"}
+        },
+        "logo": {"type": "string", "description": "Path to the logo file, or [TODO]"},
+        "caption_style": {"type": "string", "description": "e.g. 'bold, white on 70% black box, active word in accent color'"},
+        "direction": {"enum": ["rtl", "ltr"]}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {"enum": ["episode", "trailer_vo", "music_only", "none"]},
+        "file": {"type": "string"},
+        "start": {"$ref": "#/$defs/timecode"},
+        "end": {"$ref": "#/$defs/timecode"},
+        "timing": {"enum": ["exact", "estimated"], "description": "exact only when taken from clips.md or a transcript"},
+        "music": {"type": "string", "description": "music cue, e.g. 'theme sting under first 2 s'"}
+      }
+    },
+    "word": {
+      "type": "object",
+      "required": ["w", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "w": {"type": "string"},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "minimum": 0}
+      }
+    },
+    "caption": {
+      "type": "object",
+      "required": ["text", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string", "description": "Exact words from the source; one screen (max two lines)"},
+        "start": {"type": "number", "minimum": 0, "description": "seconds from the start of this video"},
+        "end": {"type": "number", "minimum": 0},
+        "speaker": {"type": "string"},
+        "words": {"type": "array", "items": {"$ref": "#/$defs/word"}}
+      }
+    },
+    "on_screen_text": {
+      "type": "object",
+      "required": ["text", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string"},
+        "role": {"enum": ["hook", "quote", "speaker", "show_name", "episode_title", "chapter", "cta", "slide", "other"]},
+        "position": {"enum": ["top", "center", "bottom", "lower_third"]},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "minimum": 0},
+        "source": {"type": "string", "description": "Where the words come from, e.g. '03-script.md SEG 2' or '07-social.md hook'"}
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["id", "type", "aspect", "duration_s", "audio", "captions", "on_screen_text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "type": {"enum": ["audiogram", "vertical_clip", "trailer", "title_card", "chapter_card", "quote_card", "carousel_slide"]},
+        "title": {"type": "string"},
+        "aspect": {"enum": ["9:16", "1:1", "4:5", "16:9"]},
+        "duration_s": {"type": "number", "minimum": 0, "description": "0 for still images"},
+        "audio": {"$ref": "#/$defs/audio"},
+        "captions": {
+          "type": "object",
+          "required": ["timing", "lines"],
+          "additionalProperties": false,
+          "properties": {
+            "timing": {"enum": ["exact", "estimated", "none"]},
+            "lines": {"type": "array", "items": {"$ref": "#/$defs/caption"}}
+          }
+        },
+        "on_screen_text": {"type": "array", "items": {"$ref": "#/$defs/on_screen_text"}},
+        "brand": {"$ref": "#/$defs/brand", "description": "Overrides of the top-level brand for this video only"},
+        "notes": {"type": "string"}
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0",
+      "episode": "2026-12-15-example",
+      "language": "en",
+      "generated": "2026-12-15",
+      "brand": {"colors": {"primary": "#1F3A5F", "text": "#FFFFFF"}, "fonts": {"en": "Inter"}, "logo": "[TODO: logo path]", "direction": "ltr"},
+      "videos": [
+        {
+          "id": "audiogram-01",
+          "type": "audiogram",
+          "aspect": "1:1",
+          "duration_s": 6.5,
+          "audio": {"source": "episode", "file": "[TODO: episode audio file]", "start": "07:20", "end": "07:26.5", "timing": "estimated"},
+          "captions": {"timing": "estimated", "lines": [{"text": "Example line from the script.", "start": 0, "end": 2.2, "speaker": "Host", "words": [{"w": "Example", "start": 0, "end": 0.5}]}]},
+          "on_screen_text": [{"text": "Example Show", "role": "show_name", "position": "top"}],
+          "notes": "Waveform in accent color."
+        }
+      ],
+      "open_todos": ["[TODO: episode audio file]"]
+    }
+  ]
+}

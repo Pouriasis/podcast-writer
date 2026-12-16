@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 — 2026-12-16
+
+Everything planned after 0.2.0, in one release: separate commands, the whole episode lifecycle (before and after recording), more agents, helper scripts, hooks, tests and CI, docs, a manual installer, optional extensions and example episodes.
+
+- **22 commands (skills)**, each callable on its own as `/podcast-writer:<name>`: `podcast-writer` (full episode), `podcast-bible`, `podcast-research`, `podcast-outline`, `podcast-script`, `podcast-review`, `podcast-interview-prep`, `podcast-release`, `podcast-trailer`, `podcast-social`, `podcast-repurpose`, `podcast-clips`, `podcast-season`, `podcast-ad-read`, `podcast-guest-pitch`, `podcast-blog`, `podcast-retro`, `podcast-video`, `podcast-audio`, `podcast-voice`, `podcast-sync`, `podcast-export`. Every skill says when not to use it and which skill owns that job, ends at handoff (nothing is published, posted or sent), and has a dated "Common mistakes" section.
+- **"Start from where you are"**: only a topic, your own script (review), a recorded episode (repurpose and clips), a booked guest (interview prep), a season to plan.
+- **Four new agents**: `guest-researcher`, `repurposer`, `ad-writer`, `video-producer`. Every agent now has a `model` and a `maxTurns` limit. The editor has a review mode for scripts the user wrote.
+- **Learning from experience**: `podcast-retro` compares your final edits with our drafts and proposes Show Bible, `voice.md` and benchmark updates (applied only after you approve). The Show Bible gains `Visual identity` and `Benchmarks` sections; outputs far from the benchmarks are flagged.
+- **Show-notes links are never guessed**: each one is looked up and checked with `check_links.py`; 3–6 links, unfound ones reported.
+- **Clip and post rules**: one strong clip beats three weak ones, the point lands in the first 3 seconds, the link goes in the first reply, 2–3 angle variants, clip list approved before posts are written.
+- **Scripts** (standard-library Python): `build_page.py` (the visual episode page, now built by the plugin instead of by hand), `fa_text.py` (Persian ی/ک, half-spaces, digits), `social_limits.py`, `subtitles.py` (SRT/VTT/transcripts, quote times, YouTube chapters), `check_links.py`, `benchmarks.py`.
+- **Hooks**: a technical onboarding gate (episode files can't be written before onboarding is complete) and a lint after every write (Persian spelling, platform character limits). They do nothing when Python is missing.
+- **Tests and CI**: unittest suites for every script, the hooks, the page builder and the extensions, plus `tools/validate_plugin.py` for the plugin structure; GitHub Actions on Windows, macOS and Linux with Python 3.9 and 3.12.
+- **Optional extensions**: video (`08-video-plan.json`, rendered with Kinetograph if installed), audio (Whisper transcription, ffmpeg cleanup and loudness), voice (text-to-speech draft of the trailer with OpenAI or ElevenLabs), sync (Notion or Google Docs through your own connectors). All of them ask before running or installing anything.
+- **Install anywhere**: `install.ps1` / `install.sh` for a manual install in Claude Code or Codex (`~/.agents/skills`), with dry run and uninstall; `AGENTS.md` for other agent tools.
+- **Docs and community files**: architecture, commands, installation, troubleshooting and extensions guides; `CLAUDE.md` for contributors; contributing, security, privacy and code of conduct; issue and pull request templates.
+- **Examples**: two complete demo episodes with fictional shows: a Persian solo science episode and an English interview run-of-show.
+- **Fixes from the examples**: interview timing (host words plus a guest time budget per segment), notes inside a script can't be counted as speech, guest `[TODO]`s aren't blocking, clearer confidence and `[VERIFY]` rules when only search snippets are available, a header for recurring segments, and running totals that include music.
+
+Not yet tested by real users: the commands after recording and the optional extensions with real audio, voice and video tools. Kinetograph's right-to-left Persian rendering and the ElevenLabs endpoint are unverified.
+
 ## 0.2.0 — 2026-12-15
 
 Tested end to end on one real episode (Persian, solo, history). Not yet tested: interview and English episodes, installing through `/plugin install`, the live onboarding flow, and `show-analyst` on a real back catalog.

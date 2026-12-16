@@ -58,3 +58,18 @@ draft: true
 ## Calendar & formatting
 - **Date calendar:** Solar Hijri | Gregorian | both
 - **Digits in written content:** Persian | Latin
+
+## Visual identity
+> Optional. Used by the episode page (build_page.py), exports and video. Leave blank to take colors from each episode's subject.
+- **Brand colors (hex):** (primary, accent, background, e.g. #1F3A5F, #E8A33D, #FAF7F2)
+- **Fonts:** (default: Vazirmatn for Persian, Inter for English)
+- **Logo:** (path to an image file in this project, e.g. show-profile/logo.png)
+- **Caption style:** (for audiograms and video subtitles: e.g. white on dark bar, one line, key word highlighted)
+
+## Benchmarks
+> Filled from this show's real episodes by podcast-retro or show-analyst (scripts/benchmarks.py when available). Never guessed. Outputs far off these numbers get flagged.
+- **Typical runtime:** (minutes, range)
+- **Spoken words per episode:** (range)
+- **Segments per episode:** (not counting cold open, recurring segments and outro)
+- **Posts per release:** (by platform)
+- **Based on:** (which episodes, date updated)

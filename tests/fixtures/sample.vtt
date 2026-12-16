@@ -1,0 +1,13 @@
+WEBVTT
+
+NOTE demo file
+
+intro
+00:01.000 --> 00:03.000 align:start
+<v Ana>Hello and welcome.</v>
+
+00:03.500 --> 00:06.000
+<v Ana>This is a test.</v>
+
+00:06.500 --> 00:09.000
+<v Ben>Glad to be here.</v>

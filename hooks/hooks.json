@@ -1,0 +1,29 @@
+{
+  "description": "podcast-writer: onboarding gate for episode files, and Persian/char-limit lint after writes. The launcher runs python3, python or py, and does nothing when none is installed.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/run-hook.sh\" gate.py",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/run-hook.sh\" lint.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

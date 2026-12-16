@@ -2,6 +2,16 @@
 
 Every episode gets one visual page that grows as the pipeline runs. The Markdown files stay the working source for the agents; the page is what the person looks at, approves and shares.
 
+## Built by `scripts/build_page.py`
+
+The page is generated, not hand-written:
+
+```
+python <plugin scripts>/build_page.py <episode-folder> [--out episode.html] [--bible show-bible.md]
+```
+
+It reads whichever episode files exist (`00`–`07`, `review-report.md`, `guest-dossier.md`, `exports/`) and the bible's `## Visual identity`, and rebuilds the whole page on each run, so it can run after every stage. The rest of this file is the specification for that script: what the page contains and how it looks. Skills and agents never hand-edit `episode.html`; to change the page, change the episode files (or the script) and rebuild. If the script is missing or fails, say so and deliver the Markdown files; do not improvise a page.
+
 ## When to build or update it
 
 | After | Add to the page |
@@ -12,7 +22,7 @@ Every episode gets one visual page that grows as the pipeline runs. The Markdown
 | Stage 3–4, script and edit | Script reader (segments, speaker labels, cues styled), runtime vs target, edit report: fact-check table and verdict |
 | Stage 5, packaging | Titles with a recommendation, show notes with a Copy button, trailer timing table, social posts per platform with character counts and Copy buttons, release-week schedule |
 
-Update the pipeline progress row at the top every time. Keep one file per episode: `episodes/<slug>/episode.html`.
+Rebuild after every stage so the pipeline progress row at the top stays current. Keep one file per episode: `episodes/<slug>/episode.html`.
 
 ## Where to show it
 
@@ -45,7 +55,7 @@ Rules: one axis per chart; a direct label or legend for every series, so color i
 
 ## Look
 
-- Take the colors from the subject (coffee: espresso brown, tea red, Isfahan turquoise) or from the Show Bible's brand colors if it has them.
+- Colors: the Show Bible's `## Visual identity` brand colors when set (plus its logo and fonts); otherwise colors taken from the subject (for example, a history of tea: tea red and porcelain blue).
 - One illustration in the first screen, drawn from the subject (inline SVG).
 - Fonts, on every page and export: **Vazirmatn** for all Persian text and **Inter** for English text, loaded together from Google Fonts. Use the stack `Inter, Vazirmatn, Tahoma, system-ui, sans-serif`. Inter has no Persian letters, so Persian falls through to Vazirmatn and mixed lines get the right font for each script. Never ship a page in a default system font.
 - Persian pages: `<html lang="fa" dir="rtl">`, Persian digits, logical CSS properties (`margin-inline-start`, not `margin-left`).

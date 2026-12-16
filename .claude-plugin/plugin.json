@@ -1,7 +1,7 @@
 {
   "name": "podcast-writer",
-  "version": "0.2.0",
-  "description": "Multi-agent podcast content studio: research, episode structure, full script, editing, release package, trailer and social media content. Supports English and Persian (Farsi) and any show format: solo, co-hosted, interview, narrative and panel.",
+  "version": "0.3.0",
+  "description": "Multi-agent podcast content studio for the whole episode lifecycle: onboarding, research, structure, script, fact-checked editing, release package, trailer, social media, repurposing recorded episodes, clips, season planning, ad reads, guest pitches, blog posts, video plans and Word/PDF/visual-page exports. English and Persian (Farsi); solo, co-host, interview, narrative and panel shows.",
   "author": {
     "name": "Pouriasis"
   },
@@ -18,6 +18,10 @@
     "social-media",
     "persian",
     "farsi",
-    "multi-agent"
+    "multi-agent",
+    "repurpose",
+    "clips",
+    "show-notes-generator",
+    "interview-prep"
   ]
 }

@@ -1,0 +1,92 @@
+name: Bug report
+description: Something doesn't work as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please **don't paste your Show Bible, unreleased scripts or guest details** here; trim to the smallest example that shows the problem.
+        Security problems: use private reporting instead (see SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command or prompt you used, in order.
+      placeholder: |
+        1. /podcast-writer:podcast-release
+        2. "just five titles"
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or agent involved
+      placeholder: podcast-social, editor, install.ps1, a hook...
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - Plugin (/plugin install)
+        - Manual (install.ps1 / install.sh)
+        - Codex or another agent tool
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: podcast-writer version
+      description: From .claude-plugin/plugin.json or the release tag.
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code (or other tool) version
+      placeholder: output of claude --version
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+  - type: dropdown
+    id: language
+    attributes:
+      label: Show language
+      options:
+        - English
+        - Persian
+        - Bilingual
+        - Not relevant
+  - type: dropdown
+    id: format
+    attributes:
+      label: Show format
+      options:
+        - Solo
+        - Co-host
+        - Interview
+        - Narrative
+        - Panel
+        - Not relevant
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output, errors or screenshots
+      description: Error messages, hook output, the agent's reply. Remove anything private.
+      render: text

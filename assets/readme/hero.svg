@@ -28,7 +28,7 @@
   <!-- chips -->
   <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="600">
     <rect x="64" y="318" width="132" height="36" rx="18" fill="#0b7d80"/><text x="130" y="342" text-anchor="middle" fill="#fff">EN · فارسی</text>
-    <rect x="208" y="318" width="120" height="36" rx="18" fill="#3b2519"/><text x="268" y="342" text-anchor="middle" fill="#f3e9df">8 agents</text>
+    <rect x="208" y="318" width="120" height="36" rx="18" fill="#3b2519"/><text x="268" y="342" text-anchor="middle" fill="#f3e9df">12 agents</text>
     <rect x="340" y="318" width="236" height="36" rx="18" fill="#3b2519"/><text x="458" y="342" text-anchor="middle" fill="#f3e9df">solo · co-host · interview</text>
     <rect x="588" y="318" width="186" height="36" rx="18" fill="#3b2519"/><text x="681" y="342" text-anchor="middle" fill="#f3e9df">narrative · panel</text>
   </g>

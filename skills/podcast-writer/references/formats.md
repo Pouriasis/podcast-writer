@@ -25,13 +25,16 @@ Every agent reads this file. It defines how each format is structured and how it
 - **One number per language:** Persian **120** spoken words per minute, English **140**. A show's own rate in `show-profile/voice.md` overrides it.
 - **Spoken words only** count: not cues, speaker labels, tags, timing marks or delivery notes. Music, stings and pauses are added on top. Default: about **1 minute** for a 20-minute episode with a theme in and out.
 - **Runtime = spoken words ÷ wpm + music.** The ±10% target applies to the **total** runtime, and the hook and outro count.
+- **Interviews and panels:** only the host's scripted lines can be counted. The outline gives every segment a **guest time budget** (minutes of answers and follow-ups). Planned runtime = host words ÷ wpm + guest budgets + music, and the ±10% rule applies to that planned total. Outline targets of the form "≈ N words" count host words only.
+- **Notes inside a script** (why we ask, expected direction, probes, producer notes) go in bullet lists or `>` lines, never as plain lines under a speaker label, so the counter doesn't read them as speech.
 - **Count with the tool** whenever you can run it, so every agent gets the same numbers. It lives in `scripts/textstats.py`, next to this `references/` folder: `python <skill folder>/scripts/textstats.py runtime <episode folder>/03-script.md` (on Windows `py` if `python` opens the Store). `textstats.py chars <file>` counts social posts. Without a shell, estimate and write "estimated".
 
 ### Script notation
 
 ```
-[COLD OPEN]            section header (English, fixed names: COLD OPEN, INTRO, SEGMENT n: <title>, AD BREAK, RECAP, OUTRO)
-پوریا: / HOST:          speaker label, in the script's language, real names from the Show Bible
+[COLD OPEN]            section header (English, fixed names: COLD OPEN, INTRO, SEGMENT n: <title>,
+                       SEGMENT: <recurring segment name>, AD BREAK, RECAP, OUTRO)
+سارا: / HOST:          speaker label, in the script's language, real names from the Show Bible
 (beat) (laughs)        delivery cues, used sparingly
 [SFX: door creak]      sound effect      } cue keywords stay in English so tools can parse them;
 [MUSIC: theme up]      music cue         } the description after the colon is in the show's language
@@ -39,15 +42,17 @@ Every agent reads this file. It defines how each format is structured and how it
 [CLIP: …]              audio from elsewhere (see Trailers below for episode clips)
 [VERIFY: claim]        fact the editor must confirm
 [TODO: …]              missing info the user must supply
-~6:13 (7:35)           end of each segment: segment length, then running total in parentheses
+~6:13 (7:35)           end of each segment: segment length, then running total in parentheses;
+                       both include music and stings placed in that segment, so the running
+                       total estimates the clock of the final audio (and the chapter times)
 ```
 
 **Digits:** timing marks and timecodes use Latin digits (`~6:13 (7:35)`, `0:00–0:04`) so tools can read them. All other written text follows the bible (Persian digits for a Persian show). Spoken lines write numbers the way the host says them.
 
 ### Facts, sources and quotes
 - **Reference IDs** from the research dossier: `F#` key facts, `S#` story material, `Q#` quotable lines, `D#` debates. Scripts tag claims with an invisible comment: `<!-- F3 -->`, `<!-- S2 -->`. Never invent an ID.
-- **Confidence:** *high* = a fetched page of a reliable source, or two independent sources. *medium* = one secondary source, or text seen only in a search snippet or abstract (say so). *low* = weak or conflicting sources.
-- **`[VERIFY]` inline** only for low-confidence facts and facts known only from snippets. Medium facts from a fetched page don't need it; list them in the notes for the editor.
+- **Confidence:** *high* = a fetched page of a reliable source, or two independent sources each read on a fetched page. *medium* = one secondary source, or text seen only in search snippets or abstracts, however many (say so). *low* = weak or conflicting sources.
+- **`[VERIFY]` inline** for low-confidence facts, and for exact numbers, dates, names or quotes known only from snippets. Other medium facts (a fetched secondary page, or a general claim seen in several snippets) stay without a tag, in cautious on-air wording, and are listed in the notes for the editor. When fetching is unavailable for a whole run, say so in the research methods note instead of tagging every line.
 - **Translated quotes:** a quote that was translated, especially through a chain (Persian → English → Persian), is a paraphrase. On air, say who said it and where, and that it's the gist ("something like…"). Tag it `<!-- Q4 translated, gist -->`. Never use it as a word-for-word quote card on social media.
 - **The research dossier beats the outline.** If an outline line claims more than the dossier supports, write what the dossier supports and note the change.
 - **Never work around a site's protection** (CAPTCHA, bot wall, login). Use WebSearch and WebFetch only; if a page is blocked, try another copy or edition of the same source, otherwise lower the confidence and say why.
@@ -79,6 +84,7 @@ Host plus one guest.
   4. For each core question: **why we ask it**, the **expected direction**, and **1–2 follow-up probes**.
   5. Scripted transitions and the scripted outro.
 - Mark topics to avoid from the brief clearly at the top.
+- Guest facts come only from `guest-dossier.md` (written by the `guest-researcher` agent) or the brief. Missing guest details stay `[TODO]`; they are open items for the user, not blocking issues for the editor.
 
 ### `narrative`
 Story-driven, documentary or audio-essay style.

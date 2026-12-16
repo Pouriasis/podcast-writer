@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a new feature, format, platform or language.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The podcast task or problem, in your own words. What happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like?
+      description: How it could work. Example prompts or outputs help.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A new skill or command
+        - An existing skill or agent
+        - Show formats
+        - Platforms and character limits
+        - Languages (English, Persian, other)
+        - Export, episode page
+        - Extensions (video, audio, TTS, sync)
+        - Install, Codex, other tools
+        - Docs
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried or considered?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd be willing to help build or test this.

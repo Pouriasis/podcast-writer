@@ -90,6 +90,9 @@ Show the user what the analyst found, visually if possible ("You open with…, y
 1. *(open)* What do you want to keep, and what do you want to change from now on?
 2. *(open)* Which past episode is closest to your ideal?
 3. *(open)* Any topic you already covered that we should not repeat?
+4. *(open, optional)* Visual identity: brand colors (hex), fonts, logo file, caption style? Skippable. Fills `## Visual identity`.
+
+If `show-profile/episodes.md` has lengths, fill `## Benchmarks` from it; otherwise leave it for `podcast-retro`.
 
 Apply the answers, then set `onboarding: complete`, `onboarding_path: existing`, `onboarded: <today>` and `draft: false`.
 
@@ -124,6 +127,7 @@ No material exists, so the questions carry the weight. Ask these **one at a time
 17. *(choice)* Where will you publish? Options: Instagram / YouTube / Telegram / X or LinkedIn. multiSelect; "Other" for the rest.
 18. *(open)* Hashtags, links, website or newsletter? (Or "suggest".)
 19. *(open)* Anything that must never appear: words, topics, styles? (Or "suggest".)
+20. *(open, optional)* Visual identity: brand colors, fonts, a logo file, caption style? Skippable; without it, pages and videos take colors from each episode's subject. Fills `## Visual identity`.
 
 Then show the summary (visual if possible), apply corrections, and write `show-bible.md` with `onboarding: complete`, `onboarding_path: new`, `onboarded: <today>`, `draft: false`, and, from chapter 3, `show-profile/research.md`. There is no `voice.md` yet; it gets created by `podcast-retro` after the first episodes, from the user's edits.
 
@@ -131,11 +135,13 @@ Then show the summary (visual if possible), apply corrections, and write `show-b
 
 ## Path C: quick start
 
-Ask four questions, one at a time, in this order: show name *(open, "none yet" is fine)*, format *(choice)*, language *(choice)*, tone *(choice)*. Use defaults for the rest, show them in a few lines, and after the user's OK write a minimal `show-bible.md` with `onboarding: complete`, `onboarding_path: quick`, `onboarded: <today>`, `draft: true`. Tell the user they can run full onboarding later; after the first episode is delivered, offer it once.
+Ask four questions, one at a time, in this order: show name *(open, "none yet" is fine)*, format *(choice)*, language *(choice)*, tone *(choice)*. Use defaults for the rest (Visual identity and Benchmarks stay blank), show them in a few lines, and after the user's OK write a minimal `show-bible.md` with `onboarding: complete`, `onboarding_path: quick`, `onboarded: <today>`, `draft: true`. Tell the user they can run full onboarding later; after the first episode is delivered, offer it once.
 
 ---
 
 ## After onboarding
+
+To change one field later, or redo onboarding, use the `podcast-bible` skill. `show-profile/voice.md` for new and quick-start shows is created by `podcast-retro` from the user's edits to delivered episodes, and `podcast-retro` keeps `## Benchmarks` current.
 
 Every agent reads, when present:
 - `show-bible.md`: identity, voice rules, distribution
